@@ -387,6 +387,10 @@
       width: min(960px, 100%);
     }
 
+    .video-modal-vertical .video-modal-content {
+      width: min(47.8125vh, calc(100vw - 32px), calc(56.25vh - 40.5px));
+    }
+
     .video-modal-close {
       display: block;
       margin: 0 0 12px auto;
@@ -405,6 +409,10 @@
       aspect-ratio: 16 / 9;
       border: 0;
       background: #000;
+    }
+
+    .video-modal-vertical .video-frame {
+      aspect-ratio: 9 / 16;
     }
 
     .skills-list {
@@ -689,6 +697,26 @@
             </div>
           </div>
         </article>
+
+        <article class="work-card" data-video="https://www.youtube-nocookie.com/embed/iSRk5ThhqKo?autoplay=1" data-formato="vertical">
+          <button class="work-image-button" type="button" aria-label="Assistir: Ping-pong com Ludmila Candal">
+            <img
+              class="work-image"
+              src="imagens/trabalho-6.png"
+              alt="Eduardo entrevista a jornalista Ludmila Candal, da CNN Esportes"
+              loading="lazy"
+            >
+            <span class="work-image-play" aria-hidden="true"></span>
+          </button>
+          <div class="work-copy">
+            <h3>Ping-pong com Ludmila Candal</h3>
+            <p class="work-description">Perguntas rápidas com a jornalista Ludmila Candal, da CNN Esportes, em formato de vídeo curto vertical.</p>
+            <div class="work-actions">
+              <button class="work-link" type="button">Assistir aqui <span aria-hidden="true">▶</span></button>
+              <a class="youtube-link" href="https://youtube.com/shorts/iSRk5ThhqKo" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -749,6 +777,7 @@
       }
 
       videoModal.hidden = true;
+      videoModal.classList.remove("video-modal-vertical");
       videoFrameContainer.replaceChildren();
       document.body.style.overflow = previousBodyOverflow;
       activeVideoTrigger.focus();
@@ -771,6 +800,7 @@
           iframe.className = "video-frame";
           videoFrameContainer.replaceChildren(iframe);
 
+          videoModal.classList.toggle("video-modal-vertical", card.dataset.formato === "vertical");
           videoModal.hidden = false;
           videoModalClose.focus();
         });
