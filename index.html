@@ -45,6 +45,12 @@
       border-radius: 2px;
     }
 
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
     .site-header {
       background: var(--paper);
       color: var(--ink);
@@ -248,6 +254,47 @@
       background: var(--line);
     }
 
+    .work-image-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: var(--line);
+      cursor: pointer;
+    }
+
+    .work-image-button::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(31, 61, 43, 0.85);
+      content: "";
+      transform: translate(-50%, -50%);
+      transition: transform 160ms ease;
+    }
+
+    .work-image-button:hover::after {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .work-image-play {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-left: 17px solid #f4f1e9;
+      transform: translate(-35%, -50%);
+    }
+
     .work-copy {
       display: flex;
       flex: 1;
@@ -279,12 +326,32 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      margin-top: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
       color: var(--accent);
+      font-family: inherit;
       font-size: 0.93rem;
       font-weight: 750;
+      cursor: pointer;
+      text-decoration-line: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 4px;
+    }
+
+    .work-actions {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .youtube-link {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-underline-offset: 3px;
     }
 
     @media (max-width: 1000px) {
@@ -295,6 +362,49 @@
 
     .work-link:hover {
       color: var(--accent);
+    }
+
+    .youtube-link:hover {
+      color: var(--ink);
+    }
+
+    .video-modal[hidden] {
+      display: none;
+    }
+
+    .video-modal {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(20, 30, 24, 0.85);
+    }
+
+    .video-modal-content {
+      width: min(960px, 100%);
+    }
+
+    .video-modal-close {
+      display: block;
+      margin: 0 0 12px auto;
+      padding: 8px 12px;
+      border: 1px solid var(--paper);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--paper);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .video-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #000;
     }
 
     .skills-list {
@@ -480,79 +590,83 @@
         </div>
       </div>
       <div class="work-grid">
-        <article class="work-card">
-          <img
-            class="work-image"
-            src="imagens/trabalho-1.jpg"
-            alt="Narrações da Copa do Mundo 2026"
-            loading="lazy"
-          >
+        <article class="work-card" data-video="https://www.youtube-nocookie.com/embed/videoseries?list=PLY-fozUQPVxI&amp;autoplay=1">
+          <button class="work-image-button" type="button" aria-label="Assistir: Narrações da Copa do Mundo 2026">
+            <img
+              class="work-image"
+              src="imagens/trabalho-1.jpg"
+              alt="Narrações da Copa do Mundo 2026"
+              loading="lazy"
+            >
+            <span class="work-image-play" aria-hidden="true"></span>
+          </button>
           <div class="work-copy">
             <h3>Narrações da Copa do Mundo 2026</h3>
             <p class="work-description">Seis jogos da Copa 2026 narrados em estilo rádio, na oficina PodJor da ESPM.</p>
-            <a
-              class="work-link"
-              href="https://youtube.com/playlist?list=PLY-fozUQPVxI&si=DpIguWW25esOGnI0"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Assistir às narrações <span aria-hidden="true">↗</span></a>
+            <div class="work-actions">
+              <button class="work-link" type="button">Assistir aqui <span aria-hidden="true">▶</span></button>
+              <a class="youtube-link" href="https://youtube.com/playlist?list=PLY-fozUQPVxI&amp;si=DpIguWW25esOGnI0" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="work-card">
-          <img
-            class="work-image"
-            src="imagens/trabalho-2.jpg"
-            alt="Programa de entrevista com Giovanna Hueb"
-            loading="lazy"
-          >
+        <article class="work-card" data-video="https://www.youtube-nocookie.com/embed/iSFKPH8st1A?autoplay=1">
+          <button class="work-image-button" type="button" aria-label="Assistir: Linkados na Área: entrevista com Gi Hueb">
+            <img
+              class="work-image"
+              src="imagens/trabalho-2.jpg"
+              alt="Programa de entrevista com Giovanna Hueb"
+              loading="lazy"
+            >
+            <span class="work-image-play" aria-hidden="true"></span>
+          </button>
           <div class="work-copy">
             <h3>Linkados na Área: entrevista com Gi Hueb</h3>
             <p class="work-description">Entrevista com a jornalista Gi Hueb sobre a sua trajetória, em um dos três episódios que apresentei no Linkados na Área.</p>
-            <a
-              class="work-link"
-              href="https://youtu.be/iSFKPH8st1A?si=fpaYtqqytEqoxqbb"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Assistir ao trabalho <span aria-hidden="true">↗</span></a>
+            <div class="work-actions">
+              <button class="work-link" type="button">Assistir aqui <span aria-hidden="true">▶</span></button>
+              <a class="youtube-link" href="https://youtu.be/iSFKPH8st1A?si=fpaYtqqytEqoxqbb" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="work-card">
-          <img
-            class="work-image"
-            src="imagens/trabalho-3.jpg"
-            alt="Eduardo entrevista André Plihal no Troféu ACEESP"
-            loading="lazy"
-          >
+        <article class="work-card" data-video="https://www.youtube-nocookie.com/embed/videoseries?list=PLdw54PKwITlk&amp;autoplay=1">
+          <button class="work-image-button" type="button" aria-label="Assistir: Reportagem Troféu ACEESP 2026">
+            <img
+              class="work-image"
+              src="imagens/trabalho-3.jpg"
+              alt="Eduardo entrevista André Plihal no Troféu ACEESP"
+              loading="lazy"
+            >
+            <span class="work-image-play" aria-hidden="true"></span>
+          </button>
           <div class="work-copy">
             <h3>Reportagem Troféu ACEESP 2026</h3>
             <p class="work-description">Cobertura da premiação da Associação dos Cronistas Esportivos de SP, com entrevistas que fiz com os premiados antes da entrega dos troféus.</p>
-            <a
-              class="work-link"
-              href="https://youtube.com/playlist?list=PLdw54PKwITlk&si=x4Ow4N4581SBtyVu"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Assistir cobertura <span aria-hidden="true">↗</span></a>
+            <div class="work-actions">
+              <button class="work-link" type="button">Assistir aqui <span aria-hidden="true">▶</span></button>
+              <a class="youtube-link" href="https://youtube.com/playlist?list=PLdw54PKwITlk&amp;si=x4Ow4N4581SBtyVu" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+            </div>
           </div>
         </article>
 
-        <article class="work-card">
-          <img
-            class="work-image"
-            src="imagens/trabalho-4.jpg"
-            alt="Apresentação do programa de notícias Pé na Rua"
-            loading="lazy"
-          >
+        <article class="work-card" data-video="https://www.youtube-nocookie.com/embed/Kuek1aGSnuA?autoplay=1">
+          <button class="work-image-button" type="button" aria-label="Assistir: Apresentação do programa de notícias Pé na Rua">
+            <img
+              class="work-image"
+              src="imagens/trabalho-4.jpg"
+              alt="Apresentação do programa de notícias Pé na Rua"
+              loading="lazy"
+            >
+            <span class="work-image-play" aria-hidden="true"></span>
+          </button>
           <div class="work-copy">
             <h3>Apresentação do programa de notícias "Pé na Rua".</h3>
             <p class="work-description">Apresentação de um programa de notícias ao vivo, em formato de rádio.</p>
-            <a
-              class="work-link"
-              href="https://www.youtube.com/live/Kuek1aGSnuA?si=otVwXsJJRyc3VPZX"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Ouvir o episódio <span aria-hidden="true">↗</span></a>
+            <div class="work-actions">
+              <button class="work-link" type="button">Assistir aqui <span aria-hidden="true">▶</span></button>
+              <a class="youtube-link" href="https://www.youtube.com/live/Kuek1aGSnuA?si=otVwXsJJRyc3VPZX" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+            </div>
           </div>
         </article>
       </div>
@@ -589,10 +703,72 @@
     </section>
   </main>
 
+  <div class="video-modal" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
+    <div class="video-modal-content">
+      <button class="video-modal-close" type="button">Fechar ✕</button>
+      <div class="video-frame-container"></div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <p>Eduardo Povh Tedesco</p>
     </div>
   </footer>
+
+  <script>
+    const videoModal = document.querySelector(".video-modal");
+    const videoModalClose = document.querySelector(".video-modal-close");
+    const videoFrameContainer = document.querySelector(".video-frame-container");
+    let activeVideoTrigger = null;
+    let previousBodyOverflow = "";
+
+    function closeVideoModal() {
+      if (videoModal.hidden) {
+        return;
+      }
+
+      videoModal.hidden = true;
+      videoFrameContainer.replaceChildren();
+      document.body.style.overflow = previousBodyOverflow;
+      activeVideoTrigger.focus();
+      activeVideoTrigger = null;
+    }
+
+    document.querySelectorAll(".work-card").forEach((card) => {
+      const title = card.querySelector("h3").textContent;
+      card.querySelectorAll(".work-image-button, .work-link").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          activeVideoTrigger = trigger;
+          previousBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+
+          const iframe = document.createElement("iframe");
+          iframe.src = card.dataset.video;
+          iframe.title = title;
+          iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.className = "video-frame";
+          videoFrameContainer.replaceChildren(iframe);
+
+          videoModal.hidden = false;
+          videoModalClose.focus();
+        });
+      });
+    });
+
+    videoModalClose.addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", (event) => {
+      if (event.target === videoModal) {
+        closeVideoModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !videoModal.hidden) {
+        closeVideoModal();
+      }
+    });
+  </script>
 </body>
 </html>
